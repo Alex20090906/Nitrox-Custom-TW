@@ -215,8 +215,10 @@ Write-Host ""
 Write-Host "======================================================================" -ForegroundColor Green
 Write-Host "  安裝完成！請直接雙擊桌面的「Nitrox (Subnautica 多人客製版)」" -ForegroundColor Green
 Write-Host "  * 遊戲內語言選「繁體中文」即可顯示完整繁體中文" -ForegroundColor White
-Write-Host "  * 按 [B] 鍵：開啟「信標管理、時間暫停、載具/月池/個人用品權限」" -ForegroundColor White
-Write-Host "  * 按 [L] 鍵：準星對準海蛾號/獨眼巨人/月池/箱子一鍵上鎖或解鎖" -ForegroundColor White
+Write-Host "  * 按 [B] 鍵：開啟「信標、時間暫停、載具/月池權限、獨眼巨人改裝」" -ForegroundColor White
+Write-Host "  * 按 [L] 鍵：準星對準載具/獨眼巨人/月池/箱子一鍵上鎖或解鎖" -ForegroundColor White
+Write-Host "  * 按 [G] 鍵：在獨眼巨人內一秒切換雙停泊艙（海蛾號 ⇄ 海蝦號）" -ForegroundColor White
+Write-Host "  * 按 [U] 鍵：在海蝦號/海蛾號駕駛艙內直接更換升級模組與手臂" -ForegroundColor White
 Write-Host "======================================================================" -ForegroundColor Green
 Write-Host ""
 
