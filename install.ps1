@@ -1,4 +1,4 @@
-﻿# Subnautica Nitrox 1.8.1.0 客製強化版 一鍵安裝腳本（含 .NET 9 自動安裝）
+# Subnautica Nitrox 1.8.1.0 客製強化版 一鍵安裝腳本（含 .NET 9 自動安裝）
 # 來源: https://github.com/Alex20090906/Nitrox-Custom-TW
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -137,11 +137,13 @@ try {
 # 從所有可能的 Steam libraryfolders.vdf 自動讀取遊戲庫路徑
 $VdfCandidates = @()
 foreach ($r in $CandidateRoots) {
-    $v = Join-Path $r "steamapps\libraryfolders.vdf"
-    if ((Test-Path $v) -and ($VdfCandidates -notcontains $v)) { $VdfCandidates += $v }
+    $v = [System.IO.Path]::Combine($r, "steamapps\libraryfolders.vdf")
+    if ((Test-Path -LiteralPath $v -ErrorAction SilentlyContinue) -and ($VdfCandidates -notcontains $v)) {
+        $VdfCandidates += $v
+    }
 }
 foreach ($vdf in $VdfCandidates) {
-    $vdfMatches = Select-String -Path $vdf -Pattern '"path"\s+"([^"]+)"'
+    $vdfMatches = Select-String -LiteralPath $vdf -Pattern '"path"\s+"([^"]+)"' -ErrorAction SilentlyContinue
     foreach ($m in $vdfMatches) {
         $libPath = $m.Matches[0].Groups[1].Value -replace '\\\\', '\'
         if ($libPath -and ($CandidateRoots -notcontains $libPath)) {
@@ -151,8 +153,8 @@ foreach ($vdf in $VdfCandidates) {
 }
 
 foreach ($root in $CandidateRoots) {
-    $cand = Join-Path $root "steamapps\common\Subnautica"
-    if (Test-Path (Join-Path $cand "Subnautica.exe")) {
+    $cand = [System.IO.Path]::Combine($root, "steamapps\common\Subnautica")
+    if (Test-Path -LiteralPath ([System.IO.Path]::Combine($cand, "Subnautica.exe")) -ErrorAction SilentlyContinue) {
         $GameDir = $cand
         break
     }
@@ -161,7 +163,7 @@ foreach ($root in $CandidateRoots) {
 # 也檢查常見 Epic Games 路徑
 if (-not $GameDir) {
     foreach ($epic in @("C:\Program Files\Epic Games\Subnautica", "D:\Epic Games\Subnautica", "E:\Epic Games\Subnautica")) {
-        if (Test-Path (Join-Path $epic "Subnautica.exe")) {
+        if (Test-Path -LiteralPath ([System.IO.Path]::Combine($epic, "Subnautica.exe")) -ErrorAction SilentlyContinue) {
             $GameDir = $epic
             break
         }
